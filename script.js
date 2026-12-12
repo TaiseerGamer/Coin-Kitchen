@@ -1,4 +1,4 @@
-/* Coin Kitchen v0.0.0 */
+/* Coin Kitchen v0.0.1 */
 (() => {
   "use strict";
 
@@ -705,14 +705,89 @@
     if (event.target === confirmDlg) confirmDlg.close();
   });
 
+  const WINTER_START = Date.parse("2026-12-19T12:00:00-05:00");
+  const winterEl = document.getElementById("winter");
+  const winterCount = document.getElementById("winter-count");
+  const winterHere = document.getElementById("winter-here");
+  const winterLive = document.getElementById("winter-live");
+  const winterDays = document.getElementById("winter-days");
+  const winterHours = document.getElementById("winter-hours");
+  const winterMins = document.getElementById("winter-mins");
+  const winterSecs = document.getElementById("winter-secs");
+  let winterRaf = 0;
+  let winterKey = "";
+  let winterMinute = "";
+
+  function pad2(n) {
+    return String(n).padStart(2, "0");
+  }
+
+  function winterParts(now) {
+    const left = WINTER_START - now;
+    if (left <= 0) return null;
+    const total = Math.floor(left / 1000);
+    return {
+      days: Math.floor(total / 86400),
+      hours: Math.floor((total % 86400) / 3600),
+      mins: Math.floor((total % 3600) / 60),
+      secs: total % 60,
+    };
+  }
+
+  function paintWinter(forceLive) {
+    const parts = winterParts(Date.now());
+    if (!parts) {
+      winterCount.hidden = true;
+      winterHere.hidden = false;
+      winterEl.classList.add("is-here");
+      if (winterMinute !== "here") {
+        winterMinute = "here";
+        winterLive.textContent = "Winter is here.";
+      }
+      return;
+    }
+    const key = `${parts.days}:${parts.hours}:${parts.mins}:${parts.secs}`;
+    if (key !== winterKey) {
+      winterKey = key;
+      winterDays.textContent = String(parts.days);
+      winterHours.textContent = pad2(parts.hours);
+      winterMins.textContent = pad2(parts.mins);
+      winterSecs.textContent = pad2(parts.secs);
+    }
+    const minute = `${parts.days}:${parts.hours}:${parts.mins}`;
+    if (forceLive || minute !== winterMinute) {
+      winterMinute = minute;
+      winterLive.textContent = `${parts.days} days, ${parts.hours} hours, ${parts.mins} minutes until winter.`;
+    }
+  }
+
+  function winterFrame() {
+    paintWinter(false);
+    if (winterMinute === "here") {
+      winterRaf = 0;
+      return;
+    }
+    winterRaf = requestAnimationFrame(winterFrame);
+  }
+
+  function startWinterClock() {
+    if (winterRaf || winterMinute === "here") return;
+    winterRaf = requestAnimationFrame(winterFrame);
+  }
+
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden") {
       stopHold();
       persist();
+      return;
     }
+    paintWinter(true);
+    startWinterClock();
   });
   window.addEventListener("pagehide", persist);
 
   renderBoxes();
   paintAll();
+  paintWinter(true);
+  startWinterClock();
 })();
