@@ -1,4 +1,4 @@
-/* Coin Kitchen v0.0.1 */
+/* Coin Kitchen v0.0.2 */
 (() => {
   "use strict";
 
@@ -104,12 +104,29 @@
     melon: sticker(
       `<circle cx="32" cy="36" r="16" fill="#b7d97a" ${INK}/><path d="M20 30c8 4 16 4 24 0M20 38c8 4 16 4 24 0" fill="none" stroke="#2f7d46" stroke-width="2"/><path d="M26 16h12l-2 6H28z" fill="#e2a01a" ${INK}/><path d="M29 16v-4M35 16v-4M32 16v-6" fill="none" ${INK}/>`,
     ),
+    cocoa: sticker(
+      `<path d="M16 26h28v16a8 8 0 0 1-8 8H24a8 8 0 0 1-8-8z" fill="#8d4b2a" ${INK}/><path d="M44 30h6a6 6 0 0 1 0 12h-6" fill="none" ${INK}/><path d="M22 18c2 3 2 4 0 7M30 16c2 3 2 5 0 8M38 18c2 3 2 4 0 7" fill="none" ${INK}/>`,
+    ),
+    pretzel: sticker(
+      `<path d="M20 40c0-14 8-22 12-22s12 8 12 22c0 4-2 8-6 8h-2c2-6 2-10 0-16-4 2-8 2-12 0 0 6 0 10 0 16h-2c-4 0-6-4-2-8z" fill="#e2b36a" ${INK}/><circle cx="26" cy="36" r="1.4" fill="#a86b09"/><circle cx="38" cy="36" r="1.4" fill="#a86b09"/>`,
+    ),
+    stew: sticker(
+      `<path d="M12 30h40v6c0 12-8 18-20 18S12 48 12 36z" fill="#c23b28" ${INK}/><circle cx="24" cy="38" r="3" fill="#f08a24" ${INK}/><circle cx="34" cy="42" r="3" fill="#2f7d46" ${INK}/><circle cx="40" cy="36" r="2.4" fill="#f0c37a" ${INK}/><path d="M20 24c2 3 2 4 0 6M32 22c2 3 2 5 0 7" fill="none" ${INK}/>`,
+    ),
+    tart: sticker(
+      `<path d="M12 36h40L32 54z" fill="#e2b36a" ${INK}/><path d="M12 36c4-8 12-12 20-12s16 4 20 12" fill="#fffaf3" ${INK}/><circle cx="24" cy="34" r="2" fill="#c23b28"/><circle cx="32" cy="32" r="2" fill="#2f7d46"/><circle cx="40" cy="34" r="2" fill="#c23b28"/>`,
+    ),
+    biscuit: sticker(
+      `<circle cx="32" cy="34" r="16" fill="#f0c37a" ${INK}/><path d="M32 24l2.2 4.8 5.2.6-3.8 3.6 1 5.2L32 35.8 27.4 38.2l1-5.2-3.8-3.6 5.2-.6z" fill="#ffe14a" stroke="#3b2416" stroke-width="1.4" stroke-linejoin="round"/>`,
+    ),
   };
 
   const BOX_ART = {
     sack: `<svg class="ico" viewBox="0 0 96 72" aria-hidden="true"><path d="M30 28h36l6 34H24z" fill="#e2b36a" stroke="#3b2416" stroke-width="2.4" stroke-linejoin="round"/><path d="M34 28c0-8 6-12 14-12s14 4 14 12" fill="#f0c37a" stroke="#3b2416" stroke-width="2.4"/><path d="M40 28c2 6 14 6 16 0" fill="none" stroke="#3b2416" stroke-width="2.2"/><circle cx="48" cy="46" r="6" fill="#c23b28" stroke="#3b2416" stroke-width="2"/></svg>`,
     picnic: `<svg class="ico" viewBox="0 0 96 72" aria-hidden="true"><path d="M22 32h52l-4 26H26z" fill="#c9843a" stroke="#3b2416" stroke-width="2.4"/><path d="M28 40v14M38 38v16M48 38v16M58 38v16M68 40v14" stroke="#e2b36a" stroke-width="2"/><path d="M30 32c4-12 32-12 36 0" fill="none" stroke="#3b2416" stroke-width="2.4"/><path d="M34 24h28v8H34z" fill="#2f7d46" stroke="#3b2416" stroke-width="2"/></svg>`,
     chest: `<svg class="ico" viewBox="0 0 96 72" aria-hidden="true"><path d="M18 30h60v28H18z" fill="#8d4b2a" stroke="#3b2416" stroke-width="2.4"/><path d="M18 30c0-10 12-16 30-16s30 6 30 16" fill="#a86b09" stroke="#3b2416" stroke-width="2.4"/><path d="M18 40h60" stroke="#e2a01a" stroke-width="4"/><rect x="42" y="36" width="12" height="10" rx="2" fill="#e2a01a" stroke="#3b2416" stroke-width="2"/><path d="M36 14h8l-2 6h-4zM52 14h8l-2 6h-4z" fill="#fffaf3" stroke="#3b2416" stroke-width="1.6"/></svg>`,
+    frost: `<svg class="ico" viewBox="0 0 96 72" aria-hidden="true"><ellipse cx="48" cy="30" rx="26" ry="10" fill="#d7ecf7" stroke="#3b2416" stroke-width="2.4"/><path d="M22 30v18c0 8 12 14 26 14s26-6 26-14V30" fill="#fffaf3" stroke="#3b2416" stroke-width="2.4"/><ellipse cx="48" cy="30" rx="26" ry="8" fill="none" stroke="#3b2416" stroke-width="2.2"/><circle cx="48" cy="46" r="5" fill="#e2a01a" stroke="#3b2416" stroke-width="2"/></svg>`,
+    crate: `<svg class="ico" viewBox="0 0 96 72" aria-hidden="true"><path d="M18 26h60v30H18z" fill="#c9843a" stroke="#3b2416" stroke-width="2.4"/><path d="M18 36h60M48 26v30M18 26l8-8h44l8 8" fill="none" stroke="#3b2416" stroke-width="2.4"/><path d="M48 18l2 4 4 .4-3 2.8.8 4L48 27.4 44.2 29.2l.8-4-3-2.8 4-.4z" fill="#ffe14a" stroke="#3b2416" stroke-width="1.4"/></svg>`,
   };
 
   const FOODS = [
@@ -139,6 +156,14 @@
     { id: "melon", name: "Crown Melon", rarity: "legendary", blurb: "A royal melon with a tiny crown." },
   ];
 
+  const EVENT_FOODS = [
+    { id: "cocoa", name: "Warm Cocoa", rarity: "common", blurb: "A mug from the feature menu." },
+    { id: "pretzel", name: "Soft Pretzel", rarity: "uncommon", blurb: "A salty twist, new for this event." },
+    { id: "stew", name: "Cozy Stew", rarity: "rare", blurb: "A bowl of vegetables and broth." },
+    { id: "tart", name: "Iced Tart", rarity: "epic", blurb: "A tart with a cool white top." },
+    { id: "biscuit", name: "Star Biscuit", rarity: "legendary", blurb: "A feature prize stamped with a star." },
+  ];
+
   const BOXES = [
     {
       id: "sack",
@@ -164,6 +189,26 @@
       tier: 3,
       odds: { common: 12, uncommon: 22, rare: 28, epic: 24, legendary: 14 },
     },
+    {
+      id: "frost",
+      name: "Frost Tin",
+      price: 40,
+      luck: "Winter feature box",
+      tier: 2,
+      gate: "winter",
+      pool: EVENT_FOODS,
+      odds: { common: 55, uncommon: 28, rare: 13, epic: 4, legendary: 0 },
+    },
+    {
+      id: "crate",
+      name: "Feature Crate",
+      price: 100,
+      luck: "Part 2 feature box",
+      tier: 3,
+      gate: "part2",
+      pool: EVENT_FOODS,
+      odds: { common: 18, uncommon: 26, rare: 28, epic: 18, legendary: 10 },
+    },
   ];
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -181,6 +226,8 @@
   const meter = document.getElementById("meter");
   const meterFill = document.getElementById("meter-fill");
   const completeEl = document.getElementById("complete");
+  const featureEl = document.getElementById("feature-pantry");
+  const featureNote = document.getElementById("feature-note");
   const muteBtn = document.getElementById("mute");
   const iconOn = document.getElementById("icon-on");
   const iconOff = document.getElementById("icon-off");
@@ -227,7 +274,7 @@
     if (!data || typeof data !== "object") return base;
     const owned = {};
     if (data.owned && typeof data.owned === "object") {
-      for (const food of FOODS) {
+      for (const food of FOODS.concat(EVENT_FOODS)) {
         const n = clampInt(data.owned[food.id], 0, 9999);
         if (n > 0) owned[food.id] = n;
       }
@@ -309,6 +356,19 @@
   }
 
   function paintHint() {
+    const phase = eventPhase(Date.now());
+    if (phase === "part2") {
+      hint.textContent = "Part 2 is open. Each tap gives 2 coins.";
+      return;
+    }
+    if (phase === "winter") {
+      hint.textContent = "Winter features are open. Try the Frost Tin.";
+      return;
+    }
+    if (phase === "preview") {
+      hint.textContent = "Winter features open December 19 at 12:00 PM EST.";
+      return;
+    }
     const found = foundCount();
     hint.textContent =
       found === 0
@@ -317,17 +377,24 @@
   }
 
   function syncBoxes() {
+    const now = Date.now();
     for (const box of BOXES) {
       const button = document.getElementById(`open-${box.id}`);
-      const short = state.coins < box.price;
+      const card = document.querySelector(`[data-box-card="${box.id}"]`);
+      const gate = gateState(box, now);
+      const short = gate.open && state.coins < box.price;
       const need = box.price - state.coins;
-      button.setAttribute("aria-disabled", short ? "true" : "false");
-      button.textContent = short ? `Need ${need} more` : "Open";
+      const locked = !gate.open;
+      if (card) card.classList.toggle("is-locked", locked);
+      button.setAttribute("aria-disabled", locked || short ? "true" : "false");
+      button.textContent = locked ? gate.label : short ? `Need ${need} more` : "Open";
       button.setAttribute(
         "aria-label",
-        short
-          ? `Need ${need} more coins to open ${box.name}`
-          : `Open ${box.name} for ${box.price} coins`,
+        locked
+          ? `${box.name} is closed. ${gate.label}`
+          : short
+            ? `Need ${need} more coins to open ${box.name}`
+            : `Open ${box.name} for ${box.price} coins`,
       );
     }
   }
@@ -393,12 +460,37 @@
     }).join("");
   }
 
+  function paintFeature() {
+    const phase = eventPhase(Date.now());
+    featureNote.textContent =
+      phase === "ended"
+        ? "The feature event has ended. Foods you found stay here."
+        : phase === "part2"
+          ? "Part 2 is open. The Feature Crate has better luck."
+          : phase === "winter"
+            ? "The Frost Tin is open. Part 2 starts December 26."
+            : "These foods unlock when the feature event is open.";
+    featureEl.innerHTML = EVENT_FOODS.map((food) => {
+      const count = state.owned[food.id] || 0;
+      if (!count) {
+        return `<div class="food locked"><div class="mystery" aria-hidden="true">?</div><span class="food-name">Unknown</span></div>`;
+      }
+      const badge = count > 1 ? `<span class="badge">×${count}</span>` : "";
+      return `<button type="button" class="food owned" data-food="${food.id}" data-owned="1">
+        ${badge}
+        ${ICONS[food.id]}
+        <span class="food-name">${esc(food.name)}</span>
+      </button>`;
+    }).join("");
+  }
+
   function paintAll() {
     paintCoins();
     paintMute();
     paintHint();
     syncBoxes();
     paintPantry();
+    paintFeature();
   }
 
   function ensureAudio() {
@@ -491,7 +583,7 @@
       acc -= HOLD_EVERY;
       guard += 1;
       holdTicks += 1;
-      earn(1, {
+      earn(tapValue(), {
         float: holdTicks % 3 === 0,
         sound: true,
         soft: true,
@@ -506,7 +598,7 @@
     ensureAudio();
     holding = true;
     coin.classList.add("is-down");
-    earn(1, { float: true, sound: true, pulse: true });
+    earn(tapValue(), { float: true, sound: true, pulse: true });
     lastT = 0;
     acc = 0;
     holdTicks = 0;
@@ -528,7 +620,8 @@
         break;
       }
     }
-    const pool = FOODS.filter((food) => food.rarity === rarity);
+    const pool = (box.pool || FOODS).filter((food) => food.rarity === rarity);
+    if (!pool.length) return (box.pool || FOODS)[0];
     return pool[Math.floor(Math.random() * pool.length)];
   }
 
@@ -574,6 +667,19 @@
     if (busy) return;
     const box = BOXES.find((item) => item.id === id);
     if (!box) return;
+    const gate = gateState(box, Date.now());
+    if (!gate.open) {
+      const card = document.querySelector(`[data-box-card="${id}"]`);
+      card.classList.remove("nudge");
+      void card.offsetWidth;
+      card.classList.add("nudge");
+      toast(
+        eventPhase(Date.now()) === "ended"
+          ? "The feature event has ended."
+          : gate.detail,
+      );
+      return;
+    }
     if (state.coins < box.price) {
       const card = document.querySelector(`[data-box-card="${id}"]`);
       card.classList.remove("nudge");
@@ -658,7 +764,7 @@
   pantryEl.addEventListener("click", (event) => {
     const button = event.target.closest("[data-food]");
     if (!button) return;
-    const food = FOODS.find((item) => item.id === button.dataset.food);
+    const food = FOODS.concat(EVENT_FOODS).find((item) => item.id === button.dataset.food);
     if (!food) return;
     showReveal(food, { inspect: true });
   });
@@ -706,24 +812,76 @@
   });
 
   const WINTER_START = Date.parse("2026-12-19T12:00:00-05:00");
+  const PART_START = Date.parse("2026-12-26T12:00:00-05:00");
+  const EVENT_END = Date.parse("2027-01-02T12:00:00-05:00");
   const winterEl = document.getElementById("winter");
-  const winterCount = document.getElementById("winter-count");
-  const winterHere = document.getElementById("winter-here");
+  const winterKicker = document.getElementById("winter-kicker");
+  const winterWhen = document.getElementById("winter-when");
+  const partKicker = document.getElementById("part-kicker");
+  const partWhen = document.getElementById("part-when");
   const winterLive = document.getElementById("winter-live");
-  const winterDays = document.getElementById("winter-days");
-  const winterHours = document.getElementById("winter-hours");
-  const winterMins = document.getElementById("winter-mins");
-  const winterSecs = document.getElementById("winter-secs");
+  const winterClock = {
+    count: document.getElementById("winter-count"),
+    here: document.getElementById("winter-here"),
+    days: document.getElementById("winter-days"),
+    hours: document.getElementById("winter-hours"),
+    mins: document.getElementById("winter-mins"),
+    secs: document.getElementById("winter-secs"),
+    key: "",
+  };
+  const partClock = {
+    count: document.getElementById("part-count"),
+    here: document.getElementById("part-here"),
+    days: document.getElementById("part-days"),
+    hours: document.getElementById("part-hours"),
+    mins: document.getElementById("part-mins"),
+    secs: document.getElementById("part-secs"),
+    key: "",
+  };
   let winterRaf = 0;
-  let winterKey = "";
-  let winterMinute = "";
+  let shownPhase = "";
+  let liveKey = "";
+
+  function eventPhase(now) {
+    if (now < WINTER_START) return "preview";
+    if (now < PART_START) return "winter";
+    if (now < EVENT_END) return "part2";
+    return "ended";
+  }
+
+  function tapValue() {
+    return eventPhase(Date.now()) === "part2" ? 2 : 1;
+  }
+
+  function gateState(box, now) {
+    if (!box.gate) return { open: true, label: "Open", detail: "" };
+    const phase = eventPhase(now);
+    if (phase === "ended") {
+      return { open: false, label: "Event ended", detail: "The feature event has ended." };
+    }
+    if (box.gate === "winter" && phase === "preview") {
+      return {
+        open: false,
+        label: "Opens Dec 19",
+        detail: "Winter features open December 19 at 12:00 PM EST.",
+      };
+    }
+    if (box.gate === "part2" && phase !== "part2") {
+      return {
+        open: false,
+        label: "Opens Dec 26",
+        detail: "Part 2 opens December 26 at 12:00 PM EST.",
+      };
+    }
+    return { open: true, label: "Open", detail: "" };
+  }
 
   function pad2(n) {
     return String(n).padStart(2, "0");
   }
 
-  function winterParts(now) {
-    const left = WINTER_START - now;
+  function splitLeft(target, now) {
+    const left = target - now;
     if (left <= 0) return null;
     const total = Math.floor(left / 1000);
     return {
@@ -734,36 +892,99 @@
     };
   }
 
-  function paintWinter(forceLive) {
-    const parts = winterParts(Date.now());
+  function paintClock(clock, parts, hereText) {
     if (!parts) {
-      winterCount.hidden = true;
-      winterHere.hidden = false;
-      winterEl.classList.add("is-here");
-      if (winterMinute !== "here") {
-        winterMinute = "here";
-        winterLive.textContent = "Winter is here.";
-      }
+      clock.count.hidden = true;
+      clock.here.hidden = false;
+      clock.here.textContent = hereText;
       return;
     }
+    clock.count.hidden = false;
+    clock.here.hidden = true;
     const key = `${parts.days}:${parts.hours}:${parts.mins}:${parts.secs}`;
-    if (key !== winterKey) {
-      winterKey = key;
-      winterDays.textContent = String(parts.days);
-      winterHours.textContent = pad2(parts.hours);
-      winterMins.textContent = pad2(parts.mins);
-      winterSecs.textContent = pad2(parts.secs);
+    if (key === clock.key) return;
+    clock.key = key;
+    clock.days.textContent = String(parts.days);
+    clock.hours.textContent = pad2(parts.hours);
+    clock.mins.textContent = pad2(parts.mins);
+    clock.secs.textContent = pad2(parts.secs);
+  }
+
+  function liveLine(phase, now) {
+    if (phase === "ended") {
+      return "The feature event has ended. It was for new features, not for celebrating.";
     }
-    const minute = `${parts.days}:${parts.hours}:${parts.mins}`;
-    if (forceLive || minute !== winterMinute) {
-      winterMinute = minute;
-      winterLive.textContent = `${parts.days} days, ${parts.hours} hours, ${parts.mins} minutes until winter.`;
+    if (phase === "part2") {
+      const left = splitLeft(EVENT_END, now);
+      return `Part 2 is open. ${left.days} days, ${left.hours} hours, and ${left.mins} minutes until the feature event ends.`;
+    }
+    if (phase === "winter") {
+      const left = splitLeft(PART_START, now);
+      return `Winter features are open. ${left.days} days, ${left.hours} hours, and ${left.mins} minutes until part 2.`;
+    }
+    const winterLeft = splitLeft(WINTER_START, now);
+    const partLeft = splitLeft(PART_START, now);
+    return `${winterLeft.days} days until winter features. ${partLeft.days} days until part 2. This event is for new features, not for celebrating.`;
+  }
+
+  function paintWinter(forceLive) {
+    const now = Date.now();
+    const phase = eventPhase(now);
+    if (phase === "preview") {
+      winterKicker.textContent = "Winter features";
+      winterWhen.textContent = "December 19, 2026 at 12:00 PM EST until January 2, 2027 at 12:00 PM EST";
+      partKicker.textContent = "Part 2 countdown";
+      partWhen.textContent = "Starts December 26, 2026 at 12:00 PM EST";
+    } else if (phase === "winter") {
+      winterKicker.textContent = "Winter features";
+      winterWhen.textContent = "Open until January 2, 2027 at 12:00 PM EST";
+      partKicker.textContent = "Part 2 countdown";
+      partWhen.textContent = "Starts December 26, 2026 at 12:00 PM EST";
+    } else if (phase === "part2") {
+      winterKicker.textContent = "Winter features";
+      winterWhen.textContent = "Open until January 2, 2027 at 12:00 PM EST";
+      partKicker.textContent = "Part 2";
+      partWhen.textContent = "Ends January 2, 2027 at 12:00 PM EST";
+    } else {
+      winterKicker.textContent = "Winter features";
+      winterWhen.textContent = "Ended January 2, 2027 at 12:00 PM EST";
+      partKicker.textContent = "Part 2";
+      partWhen.textContent = "Ended January 2, 2027 at 12:00 PM EST";
+    }
+
+    paintClock(
+      winterClock,
+      phase === "preview" ? splitLeft(WINTER_START, now) : null,
+      phase === "ended" ? "Winter features have ended." : "Winter features are open.",
+    );
+    paintClock(
+      partClock,
+      phase === "part2"
+        ? splitLeft(EVENT_END, now)
+        : phase === "ended"
+          ? null
+          : splitLeft(PART_START, now),
+      phase === "ended" ? "Part 2 has ended." : "Part 2 is open.",
+    );
+
+    if (phase !== shownPhase) {
+      shownPhase = phase;
+      winterEl.dataset.phase = phase;
+      syncBoxes();
+      paintHint();
+      paintFeature();
+    }
+
+    const minute = `${phase}:${Math.floor(now / 60000)}`;
+    if (forceLive || minute !== liveKey) {
+      liveKey = minute;
+      winterLive.textContent = liveLine(phase, now);
     }
   }
 
   function winterFrame() {
     paintWinter(false);
-    if (winterMinute === "here") {
+    if (eventPhase(Date.now()) === "ended") {
       winterRaf = 0;
       return;
     }
@@ -771,7 +992,7 @@
   }
 
   function startWinterClock() {
-    if (winterRaf || winterMinute === "here") return;
+    if (winterRaf || eventPhase(Date.now()) === "ended") return;
     winterRaf = requestAnimationFrame(winterFrame);
   }
 

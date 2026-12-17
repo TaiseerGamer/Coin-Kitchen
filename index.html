@@ -3,45 +3,71 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Coin Kitchen v0.0.1</title>
+    <title>Coin Kitchen v0.0.2</title>
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23e2a01a' stroke='%233b2416' stroke-width='2'/%3E%3C/svg%3E"
     />
-    <link rel="stylesheet" href="style.css?v=0.0.1" />
+    <link rel="stylesheet" href="style.css?v=0.0.2" />
   </head>
   <body>
     <div class="app" id="app">
       <div class="wrap">
-        <section class="winter" id="winter" aria-label="Winter countdown">
-          <div class="winter-copy">
-            <svg class="flake" viewBox="0 0 32 32" aria-hidden="true">
-              <path
-                d="M16 3v26M7 9l18 14M25 9L7 23"
-                fill="none"
-                stroke="#3b2416"
-                stroke-width="1.8"
-                stroke-linecap="round"
-              />
-              <path
-                d="M16 3l-3.2 3.4M16 3l3.2 3.4M16 29l-3.2-3.4M16 29l3.2-3.4M7 9l1.2 4.2M7 9l4.4-.6M25 9l-1.2 4.2M25 9l-4.4-.6M7 23l4.4.6M7 23l1.2-4.2M25 23l-4.4.6M25 23l-1.2-4.2"
-                fill="none"
-                stroke="#3b2416"
-                stroke-width="1.8"
-                stroke-linecap="round"
-              />
-            </svg>
-            <div>
-              <p class="winter-kicker">Winter countdown</p>
-              <p class="winter-when">Starts December 19, 2026 at 12:00 PM EST</p>
+        <section class="winter" id="winter" aria-label="Feature event">
+          <p class="disclaimer" id="event-note">
+            This event is for new features, not for celebrating.
+          </p>
+          <div class="clock">
+            <div class="winter-copy">
+              <svg class="flake" viewBox="0 0 32 32" aria-hidden="true">
+                <path
+                  d="M16 3v26M7 9l18 14M25 9L7 23"
+                  fill="none"
+                  stroke="#3b2416"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M16 3l-3.2 3.4M16 3l3.2 3.4M16 29l-3.2-3.4M16 29l3.2-3.4M7 9l1.2 4.2M7 9l4.4-.6M25 9l-1.2 4.2M25 9l-4.4-.6M7 23l4.4.6M7 23l1.2-4.2M25 23l-4.4.6M25 23l-1.2-4.2"
+                  fill="none"
+                  stroke="#3b2416"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <div>
+                <p class="winter-kicker" id="winter-kicker">Winter features</p>
+                <p class="winter-when" id="winter-when">
+                  December 19, 2026 at 12:00 PM EST until January 2, 2027 at 12:00 PM EST
+                </p>
+              </div>
+            </div>
+            <p class="winter-here" id="winter-here" hidden>Winter features are open.</p>
+            <div class="winter-count" id="winter-count">
+              <p><strong id="winter-days">0</strong><span>Days</span></p>
+              <p><strong id="winter-hours">00</strong><span>Hours</span></p>
+              <p><strong id="winter-mins">00</strong><span>Min</span></p>
+              <p><strong id="winter-secs">00</strong><span>Sec</span></p>
             </div>
           </div>
-          <p class="winter-here" id="winter-here" hidden>Winter is here!</p>
-          <div class="winter-count" id="winter-count">
-            <p><strong id="winter-days">0</strong><span>Days</span></p>
-            <p><strong id="winter-hours">00</strong><span>Hours</span></p>
-            <p><strong id="winter-mins">00</strong><span>Min</span></p>
-            <p><strong id="winter-secs">00</strong><span>Sec</span></p>
+          <div class="clock">
+            <div class="winter-copy">
+              <svg class="flake" viewBox="0 0 32 32" aria-hidden="true">
+                <rect x="6" y="8" width="20" height="16" rx="2" fill="#fffaf3" stroke="#3b2416" stroke-width="1.8" />
+                <path d="M6 12h20M16 8v16" fill="none" stroke="#3b2416" stroke-width="1.8" />
+              </svg>
+              <div>
+                <p class="winter-kicker" id="part-kicker">Part 2 countdown</p>
+                <p class="winter-when" id="part-when">Starts December 26, 2026 at 12:00 PM EST</p>
+              </div>
+            </div>
+            <p class="winter-here" id="part-here" hidden>Part 2 is open.</p>
+            <div class="winter-count" id="part-count">
+              <p><strong id="part-days">0</strong><span>Days</span></p>
+              <p><strong id="part-hours">00</strong><span>Hours</span></p>
+              <p><strong id="part-mins">00</strong><span>Min</span></p>
+              <p><strong id="part-secs">00</strong><span>Sec</span></p>
+            </div>
           </div>
           <p class="sr-only" id="winter-live" aria-live="polite"></p>
         </section>
@@ -49,7 +75,7 @@
         <header class="top">
           <div class="brand">
             <h1>Coin Kitchen</h1>
-            <p class="stamp">v0.0.1</p>
+            <p class="stamp">v0.0.2</p>
           </div>
           <div class="tools">
             <p class="wallet" id="wallet" aria-label="0 coins">
@@ -163,6 +189,14 @@
           <div id="boxes" class="boxes"></div>
         </section>
 
+        <section class="block" aria-labelledby="feature-title">
+          <div class="block-head">
+            <h2 id="feature-title">Feature foods</h2>
+            <p id="feature-note">New foods from the feature event. Ones you find stay here.</p>
+          </div>
+          <div id="feature-pantry" class="foods"></div>
+        </section>
+
         <section class="block" aria-labelledby="pantry-title">
           <div class="progress-top">
             <h2 id="pantry-title">Pantry</h2>
@@ -183,7 +217,7 @@
           <div id="pantry"></div>
         </section>
 
-        <footer class="foot">Coin Kitchen v0.0.1 · saved on this device</footer>
+        <footer class="foot">Coin Kitchen v0.0.2 · saved on this device</footer>
       </div>
     </div>
 
@@ -213,6 +247,6 @@
       </article>
     </dialog>
 
-    <script src="script.js?v=0.0.1"></script>
+    <script src="script.js?v=0.0.2"></script>
   </body>
 </html>
