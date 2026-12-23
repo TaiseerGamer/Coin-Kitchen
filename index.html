@@ -3,12 +3,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Coin Kitchen v0.0.2</title>
+    <title>Coin Kitchen v0.0.3</title>
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23e2a01a' stroke='%233b2416' stroke-width='2'/%3E%3C/svg%3E"
     />
-    <link rel="stylesheet" href="style.css?v=0.0.2" />
+    <link rel="stylesheet" href="style.css?v=0.0.3a" />
   </head>
   <body>
     <div class="app" id="app">
@@ -75,7 +75,7 @@
         <header class="top">
           <div class="brand">
             <h1>Coin Kitchen</h1>
-            <p class="stamp">v0.0.2</p>
+            <p class="stamp">v0.0.3</p>
           </div>
           <div class="tools">
             <p class="wallet" id="wallet" aria-label="0 coins">
@@ -171,7 +171,19 @@
             </svg>
           </button>
           <p id="hint" class="hint">Tap or hold the coin.</p>
+          <p id="tap-line" class="tap-line">Each tap gives 1 coin.</p>
           <p id="toast" class="toast" role="status"></p>
+        </section>
+
+        <section class="block" aria-labelledby="tools-title">
+          <div class="block-head">
+            <h2 id="tools-title">Kitchen tools</h2>
+            <p>These stay in the game. They are not part of the feature event.</p>
+          </div>
+          <p class="stats" id="stats">Tapped 0 · Boxes opened 0</p>
+          <div id="upgrades" class="upgrades"></div>
+          <h3 class="subhead">Goals</h3>
+          <div id="goals" class="goals"></div>
         </section>
 
         <section class="block" aria-labelledby="boxes-title">
@@ -217,7 +229,10 @@
           <div id="pantry"></div>
         </section>
 
-        <footer class="foot">Coin Kitchen v0.0.2 · saved on this device</footer>
+        <footer class="foot">
+          Coin Kitchen v0.0.3 · saved on this device
+          <button type="button" class="text-btn" id="show-code">Show the code</button>
+        </footer>
       </div>
     </div>
 
@@ -239,7 +254,7 @@
     <dialog id="confirm">
       <article class="reveal-card">
         <h3>Start over?</h3>
-        <p>Your coins and pantry on this device will be cleared.</p>
+        <p>Your coins, kitchen tools, goals, and pantry on this device will be cleared.</p>
         <div class="reveal-actions">
           <button type="button" class="open" id="confirm-no">Keep playing</button>
           <button type="button" class="text-btn danger" id="confirm-yes">Start over</button>
@@ -247,6 +262,24 @@
       </article>
     </dialog>
 
-    <script src="script.js?v=0.0.2"></script>
+    <dialog id="code-dialog">
+      <article class="reveal-card code-card">
+        <h3>The 3 files</h3>
+        <p>Pick a file. Tap the box, copy it, and save it with that file name. Keep all 3 in the same folder.</p>
+        <div class="code-picks">
+          <button type="button" class="text-btn" id="code-html" data-code="index.html">index.html</button>
+          <button type="button" class="text-btn" id="code-css" data-code="style.css">style.css</button>
+          <button type="button" class="text-btn" id="code-js" data-code="script.js">script.js</button>
+        </div>
+        <label class="sr-only" for="code-box">Game code</label>
+        <textarea id="code-box" class="code-box" readonly spellcheck="false"></textarea>
+        <div class="reveal-actions">
+          <button type="button" class="open" id="code-copy">Copy this file</button>
+          <button type="button" class="text-btn" id="code-close">Close</button>
+        </div>
+      </article>
+    </dialog>
+
+    <script src="script.js?v=0.0.3a"></script>
   </body>
 </html>
