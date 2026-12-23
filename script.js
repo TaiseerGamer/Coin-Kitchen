@@ -1,8 +1,8 @@
-/* Coin Kitchen v0.0.3 */
+/* Coin Kitchen v0.0.2 */
 (() => {
   "use strict";
 
-  const SAVE_VERSION = 2;
+  const SAVE_VERSION = 1;
   const KEY = "coin-kitchen-v0";
   const BAK = "coin-kitchen-v0-bak";
   const HOLD_EVERY = 0.16;
@@ -211,75 +211,6 @@
     },
   ];
 
-  const UPGRADES = [
-    {
-      id: "tap",
-      name: "Bigger taps",
-      blurb: "Each level adds 1 coin to every tap.",
-      costs: [40, 120, 280, 600, 1200],
-    },
-    {
-      id: "speed",
-      name: "Quicker hands",
-      blurb: "Hold the coin and coins come faster.",
-      costs: [60, 180, 420, 900],
-    },
-  ];
-
-  const GOALS = [
-    {
-      id: "tap50",
-      name: "Warm up",
-      detail: "Tap 50 coins from the coin.",
-      reward: 20,
-      met: () => state.tapped >= 50,
-      progress: () => `${Math.min(state.tapped, 50)}/50`,
-    },
-    {
-      id: "tap500",
-      name: "Busy hands",
-      detail: "Tap 500 coins from the coin.",
-      reward: 80,
-      met: () => state.tapped >= 500,
-      progress: () => `${Math.min(state.tapped, 500)}/500`,
-    },
-    {
-      id: "open5",
-      name: "First boxes",
-      detail: "Open 5 boxes.",
-      reward: 30,
-      met: () => state.opened >= 5,
-      progress: () => `${Math.min(state.opened, 5)}/5`,
-    },
-    {
-      id: "open20",
-      name: "Box regular",
-      detail: "Open 20 boxes.",
-      reward: 90,
-      met: () => state.opened >= 20,
-      progress: () => `${Math.min(state.opened, 20)}/20`,
-    },
-    {
-      id: "foods8",
-      name: "Snack shelf",
-      detail: "Find 8 different pantry foods.",
-      reward: 50,
-      met: () => foundCount() >= 8,
-      progress: () => `${Math.min(foundCount(), 8)}/8`,
-    },
-    {
-      id: "legend",
-      name: "Fancy plate",
-      detail: "Find a legendary pantry food.",
-      reward: 120,
-      met: () => FOODS.some((food) => food.rarity === "legendary" && (state.owned[food.id] || 0) > 0),
-      progress: () =>
-        FOODS.some((food) => food.rarity === "legendary" && (state.owned[food.id] || 0) > 0)
-          ? "Ready"
-          : "Not yet",
-    },
-  ];
-
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const app = document.getElementById("app");
@@ -288,10 +219,6 @@
   const wallet = document.getElementById("wallet");
   const floaters = document.getElementById("floaters");
   const hint = document.getElementById("hint");
-  const tapLine = document.getElementById("tap-line");
-  const statsEl = document.getElementById("stats");
-  const upgradesEl = document.getElementById("upgrades");
-  const goalsEl = document.getElementById("goals");
   const toastEl = document.getElementById("toast");
   const boxesEl = document.getElementById("boxes");
   const pantryEl = document.getElementById("pantry");
@@ -339,16 +266,7 @@
   }
 
   function blankState() {
-    return {
-      version: SAVE_VERSION,
-      coins: 0,
-      owned: {},
-      muted: false,
-      upgrades: { tap: 0, speed: 0 },
-      tapped: 0,
-      opened: 0,
-      goals: {},
-    };
+    return { version: SAVE_VERSION, coins: 0, owned: {}, muted: false };
   }
 
   function migrate(data) {
@@ -361,26 +279,11 @@
         if (n > 0) owned[food.id] = n;
       }
     }
-    const upgrades = { tap: 0, speed: 0 };
-    if (data.upgrades && typeof data.upgrades === "object") {
-      upgrades.tap = clampInt(data.upgrades.tap, 0, UPGRADES[0].costs.length);
-      upgrades.speed = clampInt(data.upgrades.speed, 0, UPGRADES[1].costs.length);
-    }
-    const goals = {};
-    if (data.goals && typeof data.goals === "object") {
-      for (const goal of GOALS) {
-        if (data.goals[goal.id]) goals[goal.id] = true;
-      }
-    }
     return {
       version: SAVE_VERSION,
       coins: clampInt(data.coins, 0, 1000000000),
       owned,
       muted: Boolean(data.muted),
-      upgrades,
-      tapped: clampInt(data.tapped, 0, 1000000000),
-      opened: clampInt(data.opened, 0, 1000000000),
-      goals,
     };
   }
 
@@ -453,7 +356,6 @@
   }
 
   function paintHint() {
-    paintTapLine();
     const phase = eventPhase(Date.now());
     if (phase === "part2") {
       hint.textContent = "Part 2 is open. Each tap gives 2 coins.";
@@ -587,7 +489,6 @@
     paintMute();
     paintHint();
     syncBoxes();
-    syncShop();
     paintPantry();
     paintFeature();
   }
@@ -653,10 +554,8 @@
 
   function earn(amount, opts = {}) {
     state.coins += amount;
-    if (opts.track) state.tapped += amount;
     paintCoins();
     syncBoxes();
-    syncShop();
     if (opts.float) spawnFloater(amount);
     if (opts.sound) coinSound(Boolean(opts.soft));
     if (opts.pulse) pulseCoin();
@@ -680,8 +579,8 @@
     lastT = t;
     acc += dt;
     let guard = 0;
-    while (acc >= holdEvery() && guard < 3) {
-      acc -= holdEvery();
+    while (acc >= HOLD_EVERY && guard < 3) {
+      acc -= HOLD_EVERY;
       guard += 1;
       holdTicks += 1;
       earn(tapValue(), {
@@ -689,7 +588,6 @@
         sound: true,
         soft: true,
         pulse: holdTicks % 2 === 0,
-        track: true,
       });
     }
     rafId = requestAnimationFrame(tick);
@@ -700,7 +598,7 @@
     ensureAudio();
     holding = true;
     coin.classList.add("is-down");
-    earn(tapValue(), { float: true, sound: true, pulse: true, track: true });
+    earn(tapValue(), { float: true, sound: true, pulse: true });
     lastT = 0;
     acc = 0;
     holdTicks = 0;
@@ -794,7 +692,6 @@
     busy = true;
     ensureAudio();
     state.coins -= box.price;
-    state.opened += 1;
     const food = roll(box);
     const prev = state.owned[food.id] || 0;
     const isNew = prev === 0;
@@ -864,18 +761,6 @@
     openBox(button.dataset.open);
   });
 
-  upgradesEl.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-buy]");
-    if (!button) return;
-    buyUpgrade(button.dataset.buy);
-  });
-
-  goalsEl.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-goal]");
-    if (!button) return;
-    claimGoal(button.dataset.goal);
-  });
-
   pantryEl.addEventListener("click", (event) => {
     const button = event.target.closest("[data-food]");
     if (!button) return;
@@ -916,9 +801,7 @@
   });
   confirmNo.addEventListener("click", () => confirmDlg.close());
   confirmYes.addEventListener("click", () => {
-    const muted = state.muted;
-    state = blankState();
-    state.muted = muted;
+    state = { version: SAVE_VERSION, coins: 0, owned: {}, muted: state.muted };
     persist();
     paintAll();
     toast("Pantry cleared.");
@@ -967,105 +850,7 @@
   }
 
   function tapValue() {
-    const base = 1 + (state.upgrades.tap || 0);
-    return eventPhase(Date.now()) === "part2" ? base * 2 : base;
-  }
-
-  function holdEvery() {
-    const level = state.upgrades.speed || 0;
-    return Math.max(0.06, HOLD_EVERY - level * 0.025);
-  }
-
-  function paintTapLine() {
-    const n = tapValue();
-    const word = n === 1 ? "coin" : "coins";
-    const doubled = eventPhase(Date.now()) === "part2";
-    tapLine.textContent = doubled
-      ? `Each tap gives ${n} ${word}. Part 2 doubles your kitchen tap.`
-      : `Each tap gives ${n} ${word}.`;
-    coin.setAttribute("aria-label", `Kitchen coin. Press to earn ${n} ${word}.`);
-  }
-
-  function syncShop() {
-    statsEl.textContent = `Tapped ${state.tapped.toLocaleString("en-US")} · Boxes opened ${state.opened.toLocaleString("en-US")}`;
-    for (const spec of UPGRADES) {
-      const button = document.getElementById(`buy-${spec.id}`);
-      const levelEl = document.getElementById(`lvl-${spec.id}`);
-      if (!button || !levelEl) continue;
-      const level = state.upgrades[spec.id] || 0;
-      const maxed = level >= spec.costs.length;
-      levelEl.textContent = maxed ? "Max" : `Level ${level}`;
-      if (maxed) {
-        button.textContent = "Maxed";
-        button.setAttribute("aria-disabled", "true");
-        continue;
-      }
-      const cost = spec.costs[level];
-      const short = state.coins < cost;
-      button.textContent = short ? `Need ${cost - state.coins} more` : `Buy · ${cost}`;
-      button.setAttribute("aria-disabled", short ? "true" : "false");
-      button.setAttribute("aria-label", `${short ? "Not enough coins to buy" : "Buy"} ${spec.name} for ${cost} coins`);
-    }
-    for (const goal of GOALS) {
-      const button = document.getElementById(`goal-${goal.id}`);
-      if (!button) continue;
-      const claimed = Boolean(state.goals[goal.id]);
-      const ready = goal.met();
-      button.textContent = claimed ? "Claimed" : ready ? `Claim ${goal.reward}` : goal.progress();
-      button.setAttribute("aria-disabled", claimed || !ready ? "true" : "false");
-    }
-  }
-
-  function renderShop() {
-    upgradesEl.innerHTML = UPGRADES.map(
-      (spec) => `<article class="tool">
-        <div class="tool-top">
-          <h3>${esc(spec.name)}</h3>
-          <span class="lvl" id="lvl-${spec.id}">Level 0</span>
-        </div>
-        <p>${esc(spec.blurb)}</p>
-        <button type="button" class="open" id="buy-${spec.id}" data-buy="${spec.id}">Buy</button>
-      </article>`,
-    ).join("");
-    goalsEl.innerHTML = GOALS.map(
-      (goal) => `<article class="goal">
-        <div class="goal-top">
-          <h3>${esc(goal.name)}</h3>
-          <span class="lvl">+${goal.reward}</span>
-        </div>
-        <p>${esc(goal.detail)}</p>
-        <button type="button" class="open" id="goal-${goal.id}" data-goal="${goal.id}">${esc(goal.progress())}</button>
-      </article>`,
-    ).join("");
-  }
-
-  function buyUpgrade(id) {
-    if (busy || anyDialogOpen()) return;
-    const spec = UPGRADES.find((item) => item.id === id);
-    if (!spec) return;
-    const level = state.upgrades[id] || 0;
-    if (level >= spec.costs.length) return;
-    const cost = spec.costs[level];
-    if (state.coins < cost) {
-      toast(`Keep tapping! You need ${cost - state.coins} more coins.`);
-      return;
-    }
-    state.coins -= cost;
-    state.upgrades[id] = level + 1;
-    paintAll();
-    persist();
-    toast(`${spec.name} is now level ${level + 1}.`);
-  }
-
-  function claimGoal(id) {
-    if (busy || anyDialogOpen()) return;
-    const goal = GOALS.find((item) => item.id === id);
-    if (!goal || state.goals[id] || !goal.met()) return;
-    state.goals[id] = true;
-    state.coins += goal.reward;
-    paintAll();
-    persist();
-    toast(`${goal.name} done. Plus ${goal.reward} coins.`);
+    return eventPhase(Date.now()) === "part2" ? 2 : 1;
   }
 
   function gateState(box, now) {
@@ -1222,60 +1007,7 @@
   });
   window.addEventListener("pagehide", persist);
 
-  const codeDialog = document.getElementById("code-dialog");
-  const codeBox = document.getElementById("code-box");
-  const showCodeBtn = document.getElementById("show-code");
-  const codeCopy = document.getElementById("code-copy");
-  const codeClose = document.getElementById("code-close");
-  let codeName = "index.html";
-
-  async function loadCode(name) {
-    codeName = name;
-    codeBox.value = "Loading...";
-    try {
-      const res = await fetch(name + "?v=0.0.3a", { cache: "no-store" });
-      codeBox.value = await res.text();
-    } catch {
-      codeBox.value = "Could not load " + name + ".";
-    }
-    codeCopy.textContent = "Copy " + name;
-  }
-
-  showCodeBtn.addEventListener("click", () => {
-    stopHold();
-    codeDialog.showModal();
-    loadCode(codeName);
-  });
-  codeDialog.addEventListener("click", (event) => {
-    const pick = event.target.closest("[data-code]");
-    if (pick) loadCode(pick.dataset.code);
-    if (event.target === codeDialog) codeDialog.close();
-  });
-  codeCopy.addEventListener("click", async () => {
-    codeBox.focus();
-    codeBox.select();
-    let copied = false;
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(codeBox.value);
-        copied = true;
-      }
-    } catch {
-      copied = false;
-    }
-    if (!copied) {
-      try {
-        copied = document.execCommand("copy");
-      } catch {
-        copied = false;
-      }
-    }
-    toast(copied ? codeName + " copied. Paste it into a file with that name." : "Tap the box, select all, then copy.");
-  });
-  codeClose.addEventListener("click", () => codeDialog.close());
-
   renderBoxes();
-  renderShop();
   paintAll();
   paintWinter(true);
   startWinterClock();
